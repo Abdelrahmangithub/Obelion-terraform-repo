@@ -1,0 +1,4 @@
+aws sns publish \
+  --region eu-north-1 \
+  --topic-arn arn:aws:sns:eu-north-1:715227882478:asg-events-topic \
+  --message "Test message from Terraform"

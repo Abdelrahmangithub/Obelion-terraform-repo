@@ -1,0 +1,49 @@
+Application Access Pipeline
+
+User
+
+Opens the browser and types the domain name (e.g., myapp.com).
+Route 53 (DNS Service)
+Resolves myapp.com → returns the DNS name of the ALB (like myapp-alb-123456.elb.amazonaws.com).
+
+--------------------------------------------------------
+
+Internet Gateway (IGW)
+
+Provides a path for traffic from the internet to reach resources in the public subnet (where the ALB lives).
+Application Load Balancer (ALB) (Public Subnet)
+Receives the user’s HTTP/HTTPS request.
+Distributes the request to one of the EC2 instances in the Auto Scaling Group (registered in the ALB’s Target Group).
+
+--------------------------------------------------------
+
+Auto Scaling Group (ASG) (Private Subnets)
+
+Manages multiple EC2 instances (the backend application servers).
+Ensures the desired number of instances are always running.
+ALB forwards traffic to these instances.
+
+--------------------------------------------------------
+
+NAT Gateway (Optional, Public Subnet)
+
+Used only if the EC2 instances in private subnets need outbound internet access (e.g., downloading updates, calling external APIs).
+Not used for inbound traffic from users.
+
+--------------------------------------------------------
+
+EC2 Instances (Private Subnet)
+
+Process the request.
+Communicate with backend services (e.g., DynamoDB, S3).
+Send the response back to the ALB.
+
+--------------------------------------------------------
+
+ALB → User
+ALB forwards the response from the EC2 instance back to the user over the internet.
+
+------------------------------------------------------
+Flow in one line:
+User → Route 53 → ALB (via IGW) → ASG Instances (Private) → ALB → User
+(with NAT Gateway only for outbound internet from private instances).

@@ -1,0 +1,9 @@
+.terraform
+*.tfstate
+*.tfstate.backup
+.terraform.lock.hcl
+/bakend/.terraform
+/bakend/terraform.tfstate
+/bakend/terraform.tfstate.backup
+/bakend/.terraform.lock.hcl
+key1.pem
